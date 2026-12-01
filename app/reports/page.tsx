@@ -322,7 +322,7 @@ export default function ReportsPage() {
             supabase
               .from("checkins")
               .select(
-                "id, member_id, session_id, session_name, checkin_date, checkin_time, created_at, sessions(event_date, session_name)",
+                "id, member_id, session_id, session_name, checkin_date, checkin_time, sessions(event_date, session_name)",
                 { count: "exact" }
               )
               .order("id", { ascending: true })
