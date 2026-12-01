@@ -372,7 +372,7 @@ export default function CheckinPage() {
             </div>
 
             <div className="relative">
-              <div className="mb-8 max-w-3xl">
+              <div className="mb-4 max-w-3xl">
                 <p className="mb-3 text-sm font-black uppercase tracking-[0.28em] text-[#24945f]">
                   🌿 Member Check-In
                 </p>
@@ -381,16 +381,16 @@ export default function CheckinPage() {
                   Member Check-In
                 </h2>
 
-                <p className="mt-5 text-xl font-bold text-[#37785b]">
+                <p className="mt-2 text-base font-bold text-[#37785b]">
                   ค้นหาสมาชิกเพื่อเช็คอิน
                 </p>
 
-                <p className="mt-2 text-sm font-medium leading-6 text-[#688779] sm:text-base">
+                <p className="mt-1 text-sm font-medium leading-5 text-[#688779] sm:text-base">
                   ค้นหาชื่อ, ชื่อเล่น, เบอร์โทร หรืออีเมล แล้วกด Check-In ได้ทันที
                 </p>
               </div>
 
-              <div className="mb-7 rounded-[2rem] border border-emerald-200 bg-gradient-to-r from-white via-emerald-50/70 to-cyan-50/60 p-4 shadow-[0_14px_35px_rgba(16,185,129,0.10)] backdrop-blur">
+              <div className="mb-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-white via-emerald-50/70 to-cyan-50/60 p-3 shadow-sm backdrop-blur">
                 <div className="flex flex-col gap-4 xl:flex-row xl:items-end">
                   <div className="min-w-0 flex-1">
                     <label className="mb-2 block text-sm font-black text-[#37785b]">
@@ -401,7 +401,7 @@ export default function CheckinPage() {
                       <button
                         type="button"
                         onClick={() => setSessionDropdownOpen((open) => !open)}
-                        className="flex h-14 w-full items-center justify-between rounded-2xl border border-emerald-200 bg-white px-4 text-left text-base font-bold text-slate-800 outline-none shadow-sm backdrop-blur transition hover:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/80"
+                        className="flex h-11 w-full items-center justify-between rounded-2xl border border-emerald-200 bg-white px-4 text-left text-base font-bold text-slate-800 outline-none shadow-sm backdrop-blur transition hover:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/80"
                       >
                         <span className="truncate">
                           {loadingSessions
@@ -457,7 +457,7 @@ export default function CheckinPage() {
 
                   <Link
                     href="/sessions"
-                    className="inline-flex h-14 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 text-sm font-black text-white shadow-sm transition hover:from-emerald-500 hover:to-teal-400"
+                    className="inline-flex h-11 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 text-sm font-black text-white shadow-sm transition hover:from-emerald-500 hover:to-teal-400"
                   >
                     Manage Sessions
                   </Link>
