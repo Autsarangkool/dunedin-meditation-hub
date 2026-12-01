@@ -391,7 +391,7 @@ export default function ReportsPage() {
           supabase
             .from("checkins")
             .select(
-              "id, member_id, checkin_time, created_at, members(id, full_name, nickname, phone, profile_photo_url)",
+              "id, member_id, checkin_time, members(id, full_name, nickname, phone, profile_photo_url)",
               { count: "exact" }
             )
             .eq("session_id", selectedSession)
