@@ -464,27 +464,50 @@ export default function CheckinPage() {
                 </div>
               </div>
 
-              <div className="relative mb-8 overflow-hidden rounded-[2rem] border border-emerald-200 bg-gradient-to-r from-white via-emerald-50/70 to-sky-50/70 p-3 shadow-[0_18px_55px_rgba(34,197,94,0.18)] transition focus-within:-translate-y-0.5 focus-within:border-emerald-400 focus-within:shadow-[0_24px_70px_rgba(34,197,94,0.24)]">
-                <div className="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-lime-200/55 blur-2xl" />
-                <div className="pointer-events-none absolute -bottom-12 right-8 h-32 w-32 rounded-full bg-sky-200/55 blur-2xl" />
+              <div className="mb-8 rounded-[2rem] border-[3px] border-orange-400 bg-gradient-to-br from-amber-50 to-orange-100 p-4 shadow-[0_12px_35px_rgba(249,115,22,0.20)] transition focus-within:border-orange-500 focus-within:shadow-[0_12px_40px_rgba(249,115,22,0.30)] sm:p-5">
+                <label
+                  htmlFor="member-search"
+                  className="mb-3 block cursor-text text-lg font-black text-orange-800 sm:text-xl"
+                >
+                  ค้นหาชื่อเพื่อเช็คอิน / Find your name
+                </label>
 
-                <div className="relative flex items-center gap-3">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-lime-200 via-emerald-100 to-cyan-100 text-2xl shadow-sm">
-                    🔎
-                  </div>
+                <div className="flex items-center gap-3 rounded-[1.5rem] border-2 border-orange-200 bg-white px-4 shadow-sm transition focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-200/60 sm:gap-4 sm:px-6">
+                  <label
+                    htmlFor="member-search"
+                    className="flex shrink-0 cursor-text items-center justify-center text-orange-500"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                      className="h-8 w-8 sm:h-11 sm:w-11"
+                    >
+                      <circle cx="10.5" cy="10.5" r="7" />
+                      <path d="m16 16 5 5" />
+                    </svg>
+                    <span className="sr-only">Search members</span>
+                  </label>
 
                   <input
+                    id="member-search"
+                    type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search by name, nickname, phone or email..."
-                    className="h-16 min-w-0 flex-1 bg-transparent px-2 text-lg font-bold text-[#173f31] outline-none placeholder:font-medium placeholder:text-[#7d9b8e]"
+                    placeholder="Tap here to type your name…"
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="h-24 min-w-0 flex-1 appearance-none rounded-xl bg-white text-xl font-bold text-slate-900 outline-none placeholder:font-semibold placeholder:text-slate-500 sm:h-28 sm:text-3xl [&::-webkit-search-cancel-button]:appearance-none"
                   />
 
                   {search && (
                     <button
                       type="button"
                       onClick={() => setSearch("")}
-                      className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-black text-[#4f7d68] shadow-sm transition hover:scale-105 hover:bg-emerald-50"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-50 text-lg font-black text-orange-800 transition hover:bg-orange-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                       aria-label="Clear search"
                     >
                       ✕
@@ -492,12 +515,15 @@ export default function CheckinPage() {
                   )}
                 </div>
 
-                <div className="relative mt-2 flex flex-wrap items-center justify-between gap-2 px-2 pb-1">
-                  <p className="text-xs font-semibold text-[#719183]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                  <p className="text-sm font-semibold text-orange-900">
                     Type a name, nickname, phone number or email
                   </p>
 
-                  <span className="rounded-full bg-gradient-to-r from-lime-200 to-emerald-100 px-3 py-1 text-xs font-black text-[#17633f] shadow-sm">
+                  <span
+                    aria-live="polite"
+                    className="rounded-full bg-white px-3 py-1 text-sm font-black text-orange-800 shadow-sm"
+                  >
                     {filteredMembers.length} results
                   </span>
                 </div>
